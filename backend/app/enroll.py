@@ -1,4 +1,3 @@
-import uuid
 from .utils import decode_base64_image
 from .face_engine import extract_embedding
 from .vector_store import insert_vectors

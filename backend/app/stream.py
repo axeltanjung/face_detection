@@ -15,7 +15,7 @@ async def handle(ws):
         last = time.time()
 
         img = decode_base64_image(data["frame_base64"])
-        emb, bbox = extract_embedding(img)
+        emb, face = extract_embedding(img)
 
         if emb is None:
             await ws.send_json({"status":"no_face"})
@@ -23,7 +23,7 @@ async def handle(ws):
 
         identity, score = search(emb)
 
-        if score >= RECOG_THRESHOLD:
+        if identity and score >= RECOG_THRESHOLD:
             await ws.send_json({"status":"recognized","name":identity,"confidence":float(score)})
         else:
-            await ws.send_json({"status":"unknown","confidence":float(score)})
+            await ws.send_json({"status":"unknown","confidence":float(score) if score else 0.0})

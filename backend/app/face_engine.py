@@ -11,4 +11,4 @@ def extract_embedding(img):
 
     face = faces[0]
     aligned = face.normed_embedding  # InsightFace auto-align internally
-    return aligned, face.bbox
+    return aligned, face  # Return face object for access to det_score and bbox
