@@ -1,0 +1,77 @@
+cluster:
+  enabled: false
+
+etcd:
+  endpoints:
+    - milvus-etcd:2379
+
+minio:
+  address: milvus-minio
+  port: 9000
+  accessKeyID: minioadmin
+  secretAccessKey: minioadmin
+
+rootCoord:
+  address: milvus-rootcoord
+  port: 53100
+
+proxy:
+  address: milvus-proxy
+  port: 19530
+
+queryCoord:
+  address: milvus-querycoord
+  port: 19531
+
+queryNode:
+  port: 21123
+  enableDisk: false
+
+indexCoord:
+  address: milvus-indexcoord
+  port: 53120
+
+dataCoord:
+  address: milvus-datacoord
+  port: 13333
+
+dataNode:
+  port: 21124
+
+common:
+  defaultPartitionName: _default
+  defaultIndexName: face_index
+  defaultMetricType: COSINE
+  retentionDuration: 168h
+
+storage:
+  type: minio
+  path: /var/lib/milvus
+
+log:
+  level: info
+  file:
+    rootPath: /var/lib/milvus/logs
+    maxSize: 300
+    maxBackups: 20
+    maxDays: 10
+
+quotaAndLimits:
+  limitWriting:
+    forceDeny: false
+  limitReading:
+    forceDeny: false
+
+queryNode:
+  stats:
+    segmentStatsChannel: milvus-segment-stats
+  cache:
+    enabled: true
+    memoryLimit: 8GB
+
+gpu:
+  enable: false
+
+network:
+  soReusePort: true
+  tcpKeepAlive: true
